@@ -11,9 +11,13 @@ class HybridStore:
         self._sparse = SparseStore(index_dir)
 
     def query_hybrid(
-        self, query: str, top_k: int = 5, candidate_k: int = 20
+        self,
+        query: str,
+        top_k: int = 5,
+        candidate_k: int = 20,
+        topics: list[str] | None = None,
     ) -> list[tuple[str, float]]:
-        dense_results = self._dense.query_dense(query, top_k=candidate_k)
-        sparse_results = self._sparse.query_sparse(query, top_k=candidate_k)
+        dense_results = self._dense.query_dense(query, top_k=candidate_k, topics=topics)
+        sparse_results = self._sparse.query_sparse(query, top_k=candidate_k, topics=topics)
         fused = reciprocal_rank_fusion([dense_results, sparse_results])
         return fused[:top_k]

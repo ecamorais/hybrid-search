@@ -34,7 +34,12 @@ def run(corpus_path: str | Path, index_dir: str | Path) -> int:
     bm25, tokenized_corpus = build_bm25(texts)
     with open(index_dir / "bm25.pkl", "wb") as f:
         pickle.dump(
-            {"doc_ids": doc_ids, "tokenized_corpus": tokenized_corpus, "bm25": bm25},
+            {
+                "doc_ids": doc_ids,
+                "tokenized_corpus": tokenized_corpus,
+                "bm25": bm25,
+                "metadatas": metadatas,
+            },
             f,
         )
 
